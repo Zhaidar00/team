@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Топты анықтау</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #56CCF2, #2F80ED);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    select, button {
+      font-size: 1rem;
+      padding: 0.6rem 1rem;
+      border-radius: 12px;
+      border: none;
+      margin: 10px;
+    }
+
+    select {
+      width: 280px;
+      color: #333;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #2ecc71;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+
+    .group1 { background: #27ae60; }
+    .group2 { background: #2980b9; }
+    .group3 { background: #f39c12; }
+  </style>
+</head>
+<body>
+
+  <h1>🪷 Топты анықтау беті</h1>
+  <p>Атыңды таңда да, "Тобымды көру" батырмасын бас ⬇️</p>
+  <select id="studentSelect">
+    <option value="">— Атыңды таңда —</option>
+
+    <!-- 1-топ -->
+    <option value="1">Абдуллаев Темірхан</option>
+    <option value="1">Айткулов Азамат Болатович</option>
+    <option value="1">Амангелдіқызы Нұршуақ</option>
+    <option value="1">Жахай Ибрахим Жамбылұлы</option>
+    <option value="1">Нұрболатқызы Дильназ</option>
+    <option value="1">Тоқтарғазы Еркебұлан Ерболатұлы</option>
+    <option value="1">Қасей Іңкәр Ермекқызы</option>
+
+    <!-- 2-топ -->
+    <option value="2">Акатай Алинұр</option>
+    <option value="2">Әбуталіп Мұхаммедәлі Жасұланұлы</option>
+    <option value="2">Дүйсенбекқызы Айтумар</option>
+    <option value="2">Елим Эсма Абдукемалқызы</option>
+    <option value="2">Мұрат Ұлағат</option>
+    <option value="2">ТАСБОЛАТОВА АРЫУЖАН ЕРПОЛАТОВНА</option>
+    <option value="2">Нұрдаулет Әділет Саятұлы</option>
+
+    <!-- 3-топ -->
+    <option value="3">Алдаберген Ақерке Жасұланқызы</option>
+    <option value="3">Жолай Айша Мансурқызы</option>
+    <option value="3">Қудірет Талшын Ерболқызы</option>
+    <option value="3">Мырзағұл Амир Маратұлы</option>
+    <option value="3">Омарова Нурила Чингизова</option>
+    <option value="3">Тілеухан Ансила Қабұлхан</option>
+    <option value="3">Фарухұлы Хамза</option>
+  </select>
+
+  <button onclick="showGroup()">Тобымды көру</button>
+
+  <div id="result"></div>
+
+  <script>
+    function showGroup() {
+      const select = document.getElementById('studentSelect');
+      const result = document.getElementById('result');
+      const group = select.value;
+      const name = select.options[select.selectedIndex].text;
+
+      if (!group) {
+        result.textContent = 'Алдымен өз атыңды таңда!';
+        result.style.background = 'none';
+        return;
+      }
+
+      result.className = '';
+      if (group === '1') {
+        result.textContent = `${name} — Сіздің тобыңыз: 1-топ ✅`;
+        result.classList.add('group1');
+      } else if (group === '2') {
+        result.textContent = `${name} — Сіздің тобыңыз: 2-топ ✅`;
+        result.classList.add('group2');
+      } else if (group === '3') {
+        result.textContent = `${name} — Сіздің тобыңыз: 3-топ ✅`;
+        result.classList.add('group3');
+      }
+    }
+  </script>
+
+</body>
+</html>
